@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🤖 Advanced 3D Robot Arm Controller</title>
+    <link rel="stylesheet" href="stylerobot.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- خلفية الفيديو -->
+    <video autoplay muted loop id="bgVideo">
+      <source
+        src="https://res.cloudinary.com/dcu6jmwg4/video/upload/v1766757781/robot-arm_p1wrr4.mp4"
+        type="video/mp4"
+      />
+    </video>
+
+    <!-- طبقة تظليل للخلفية -->
+    <div class="overlay"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+      <!-- العنوان -->
+      <header class="header">
+        <h1><i class="fas fa-robot"></i> Advanced 3D Robot Arm Controller</h1>
+        <p class="subtitle">
+          Control your robotic arm with precision and style
+        </p>
+      </header>
+
+      <!-- لوحة المعلومات -->
+      <div class="dashboard">
+        <div class="status-card">
+          <h3><i class="fas fa-cog"></i> Current Mode</h3>
+          <p id="currentMode" class="status-value">Manual</p>
+        </div>
+        <div class="status-card">
+          <h3><i class="fas fa-history"></i> Last Command</h3>
+          <p id="lastCommand" class="status-value">None</p>
+        </div>
+        <div class="status-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Arm Position</h3>
+          <p id="armPosition" class="status-value">X: 0, Y: 0, Z: 0</p>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم في الوضع -->
+      <div class="mode-selector">
+        <button id="autoBtn" class="mode-btn active">
+          <i class="fas fa-play-circle"></i> Auto Mode
+        </button>
+        <button id="manualBtn" class="mode-btn">
+          <i class="fas fa-gamepad"></i> Manual Mode
+        </button>
+      </div>
+
+      <!-- منطقة التحكم اليدوي -->
+      <div class="control-section">
+        <h2><i class="fas fa-hand-paper"></i> Manual Control</h2>
+
+        <!-- التحكم في الاتجاهات -->
+        <div class="directional-controls">
+          <div class="control-row">
+            <button class="control-btn large-btn" data-command="forward">
+              <i class="fas fa-arrow-up"></i> Forward
+            </button>
+          </div>
+
+          <div class="control-row">
+            <button class="control-btn" data-command="left">
+              <i class="fas fa-arrow-left"></i> Left
+            </button>
+            <button class="control-btn stop-btn" data-command="stop">
+              <i class="fas fa-stop"></i> Stop
+            </button>
+            <button class="control-btn" data-command="right">
+              <i class="fas fa-arrow-right"></i> Right
+            </button>
+          </div>
+
+          <div class="control-row">
+            <button class="control-btn large-btn" data-command="backward">
+              <i class="fas fa-arrow-down"></i> Backward
+            </button>
+          </div>
+        </div>
+
+        <!-- التحكم في الذراع -->
+        <div class="arm-controls">
+          <div class="joint-control">
+            <h4>Joint 1</h4>
+            <div class="slider-container">
+              <input
+                type="range"
+                min="0"
+                max="180"
+                value="90"
+                class="slider"
+                id="joint1"
+              />
+              <span class="slider-value">90°</span>
+            </div>
+          </div>
+
+          <div class="joint-control">
+            <h4>Joint 2</h4>
+            <div class="slider-container">
+              <input
+                type="range"
+                min="0"
+                max="180"
+                value="90"
+                class="slider"
+                id="joint2"
+              />
+              <span class="slider-value">90°</span>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="action-btn grab-btn" data-command="grab">
+              <i class="fas fa-hand-rock"></i> Grab
+            </button>
+            <button class="action-btn release-btn" data-command="release">
+              <i class="fas fa-hand-paper"></i> Release
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منطقة الأشكال (التحكم التلقائي) -->
+      <div class="auto-control-section">
+        <h2><i class="fas fa-shapes"></i> Auto Control - Geometric Shapes</h2>
+
+        <div class="shapes-container">
+          <div class="shape-card">
+            <button class="shape-btn circle" data-shape="circle">
+              <div class="shape-icon circle-icon"></div>
+              <span>Circle</span>
+            </button>
+            <p>Draw a perfect circle</p>
+          </div>
+
+          <div class="shape-card">
+            <button class="shape-btn square" data-shape="square">
+              <div class="shape-icon square-icon"></div>
+              <span>Square</span>
+            </button>
+            <p>Draw a precise square</p>
+          </div>
+
+          <div class="shape-card">
+            <button class="shape-btn triangle" data-shape="triangle">
+              <div class="shape-icon triangle-icon"></div>
+              <span>Triangle</span>
+            </button>
+            <p>Draw a triangular shape</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الأزرار الإضافية -->
+      <div class="footer-controls">
+        <button id="resetBtn" class="secondary-btn">
+          <i class="fas fa-redo"></i> Reset Position
+        </button>
+
+        <a href="thanks.html" class="thank-btn-link">
+          <button id="thankBtn" class="primary-btn">
+            <i class="fas fa-heart"></i> Thank You Message
+          </button>
+        </a>
+
+        <button id="settingsBtn" class="secondary-btn">
+          <i class="fas fa-cogs"></i> Settings
+        </button>
+      </div>
+
+      <!-- شريط الحالة -->
+      <div class="status-bar">
+        <p id="connectionStatus">
+          <i class="fas fa-wifi"></i> Connecting to Robot Arm...
+        </p>
+      </div>
+    </div>
+
+    <!-- ملفات الصوت -->
+    <audio
+      id="clickSound"
+      src="https://www.soundjay.com/buttons/sounds/button-16.mp3"
+    ></audio>
+    <audio
+      id="shapeSound"
+      src="https://www.soundjay.com/buttons/sounds/button-09.mp3"
+    ></audio>
+    <audio
+      id="upSound"
+      src="https://www.soundjay.com/button/sounds/button-3.mp3"
+    ></audio>
+    <audio
+      id="downSound"
+      src="https://www.soundjay.com/button/sounds/button-4.mp3"
+    ></audio>
+    <audio
+      id="grabSound"
+      src="https://www.soundjay.com/button/sounds/button-7.mp3"
+    ></audio>
+    <audio
+      id="releaseSound"
+      src="https://www.soundjay.com/button/sounds/button-8.mp3"
+    ></audio>
+    <audio
+      id="bgSound"
+      src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"
+      loop
+    ></audio>
+    <!-- نافذة اتصال -->
+    <div id="connectionModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3><i class="fas fa-link"></i> Connect to Robot Arm</h3>
+
+        <div class="connection-options">
+          <div class="connection-type">
+            <h4>Select Connection Type</h4>
+            <div class="radio-group">
+              <label>
+                <input
+                  type="radio"
+                  name="connectionType"
+                  value="websocket"
+                  checked
+                />
+                <i class="fas fa-wifi"></i> WiFi (WebSocket)
+              </label>
+              <label>
+                <input type="radio" name="connectionType" value="serial" />
+                <i class="fas fa-usb"></i> USB Serial
+              </label>
+              <label>
+                <input type="radio" name="connectionType" value="simulation" />
+                <i class="fas fa-desktop"></i> Simulation Mode
+              </label>
+            </div>
+          </div>
+
+          <div class="connection-details" id="websocketDetails">
+            <div class="input-group">
+              <label for="robotIP">Robot IP Address:</label>
+              <input
+                type="text"
+                id="robotIP"
+                value="192.168.1.100"
+                placeholder="e.g., 192.168.1.100"
+              />
+            </div>
+            <div class="input-group">
+              <label for="robotPort">Port:</label>
+              <input
+                type="number"
+                id="robotPort"
+                value="81"
+                min="1"
+                max="65535"
+              />
+            </div>
+          </div>
+
+          <div class="connection-actions">
+            <button id="connectRobot" class="primary-btn">
+              <i class="fas fa-plug"></i> Connect
+            </button>
+            <button id="disconnectRobot" class="secondary-btn">
+              <i class="fas fa-unplug"></i> Disconnect
+            </button>
+            <button id="testConnection" class="test-btn">
+              <i class="fas fa-vial"></i> Test Connection
+            </button>
+          </div>
+
+          <div class="connection-status">
+            <h4>Status:</h4>
+            <div class="status-indicator">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="statusText">Disconnected</span>
+            </div>
+            <div id="statusDetails" class="status-details">
+              Ready to connect...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- زر فتح نافذة الاتصال -->
+    <button id="openConnection" class="connection-btn">
+      <i class="fas fa-robot"></i> Connect Robot
+    </button>
+    <!-- المكتبات الخارجية -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+    <script src="scripts.js"></script>
+  </body>
+</html>
